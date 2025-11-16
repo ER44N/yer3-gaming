@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>YER3 GAMING</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>YER3 GAMING</h1>
+
+    <nav class="menu">
+        <button onclick="window.location.href='index.html'">Ana Sayfa</button>
+        <button onclick="window.location.href='bakiye.html'">Bakiye Yükle</button>
+    </nav>
+</header>
+
+<div class="container">
+    <p>YER3 GAMING web sitesine hoş geldin!</p>
+
+    <button onclick="mesaj()">API Test</button>
+
+    <p id="apiMesaj"></p>
+</div>
+
+<script>
+function mesaj() {
+    fetch('/api/mesaj')
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("apiMesaj").innerText = data.mesaj;
+        });
+}
+</script>
+
+</body>
+</html>

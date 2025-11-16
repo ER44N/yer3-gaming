@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Bakiye Yükle</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Bakiye Yükle</h1>
+    <nav class="menu">
+        <button onclick="window.location.href='index.html'">Ana Sayfa</button>
+        <button onclick="window.location.href='bakiye.html'">Bakiye Yükle</button>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Bakiye Yükleme İşlemi</h2>
+
+    <form id="bakiyeForm">
+        <input type="text" id="kullanici" placeholder="Kullanıcı adı" required>
+        <input type="number" id="miktar" placeholder="Yüklenecek bakiye" required>
+        <button type="submit">Yükle</button>
+    </form>
+
+    <p id="sonuc"></p>
+</div>
+
+<script>
+document.getElementById("bakiyeForm").addEventListener("submit", e => {
+    e.preventDefault();
+
+    fetch("/api/bakiye-yukle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            kullanici: document.getElementById("kullanici").value,
+            miktar: parseInt(document.getElementById("miktar").value)
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("sonuc").innerText =
+            "Yeni bakiyen: " + data.bakiye + "₺";
+    });
+});
+</script>
+
+</body>
+</html>

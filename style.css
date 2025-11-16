@@ -1,0 +1,72 @@
+/* Genel Arka Plan */
+body {
+    margin: 0;
+    background: #1a1228;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+/* Üst Bar */
+header {
+    background: linear-gradient(90deg, #5a0fc8, #9b2aff);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 10px #000;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 40px;
+    text-shadow: 0 0 10px #c88cff;
+}
+
+/* Menü Butonları */
+.menu {
+    margin-top: 15px;
+}
+
+.menu button {
+    padding: 10px 25px;
+    background: #7b1eff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    color: white;
+    margin: 0 10px;
+    cursor: pointer;
+}
+
+.menu button:hover {
+    background: #9c4dff;
+}
+
+/* İçerik */
+.container {
+    text-align: center;
+    padding-top: 50px;
+}
+
+/* Formlar */
+form input {
+    width: 300px;
+    padding: 12px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #2d1b44;
+    color: white;
+}
+
+form button {
+    padding: 12px 30px;
+    background: #7b1eff;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #9c4dff;
+}
